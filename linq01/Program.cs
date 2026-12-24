@@ -6,16 +6,23 @@ namespace linq01
     {
         static void Main(string[] args)
         {
-            #region quesrtion - 1 
-            var result = Source.ProductList.Where(x => x.Category == "Seafood").Select(p => new
-            {
-                p.ProductName,
-                p.UnitPrice,
-            });
-            foreach (var item in result) 
-            {
+            #region question - 1 
+            //var result = Source.ProductList.Where(x => x.Category == "Seafood").Select(p => new
+            //{
+            //    p.ProductName,
+            //    p.UnitPrice,
+            //});
+            //foreach (var item in result) 
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region question - 2
+            var result = Source.ProductList.Select(p => p.ProductName);
+            foreach (var item in result)
                 Console.WriteLine(item);
-            }
+
             #endregion
         }
     }
