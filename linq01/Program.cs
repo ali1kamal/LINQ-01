@@ -19,10 +19,20 @@ namespace linq01
             #endregion
 
             #region question - 2
-            var result = Source.ProductList.Select(p => p.ProductName);
+            //var result = Source.ProductList.Select(p => p.ProductName);
+            //foreach (var item in result)
+            //    Console.WriteLine(item);
+
+            #endregion
+
+            #region question = 3
+            var result = Source.ProductList.OrderBy(x => x.UnitPrice).Select(p => new
+            {
+                p.ProductName,
+                p.UnitPrice,
+            });
             foreach (var item in result)
                 Console.WriteLine(item);
-
             #endregion
         }
     }
