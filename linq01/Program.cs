@@ -66,11 +66,20 @@ namespace linq01
             #endregion
 
             #region question - 7
-            var result = Source.ProductList.Select((p,i) => new
-            {
-                Name = p.ProductName,
-                Index = i,
-            });
+            //var result = Source.ProductList.Select((p,i) => new
+            //{
+            //    Name = p.ProductName,
+            //    Index = i,
+            //});
+
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region question - 8
+            var result = Source.ProductList.OrderBy(x => x.Category).ThenByDescending(x => x.UnitPrice);
 
             foreach (var item in result)
             {
