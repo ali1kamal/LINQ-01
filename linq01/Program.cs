@@ -88,11 +88,28 @@ namespace linq01
             #endregion
 
             #region question - 9
-            var result = Source.ProductList.Where(x => x.Category == "Beverages").OrderByDescending(x => x.UnitsInStock).Select(p => new
-            {
-                p.ProductName,
-                p.UnitsInStock,
-            });
+            //var result = Source.ProductList.Where(x => x.Category == "Beverages").OrderByDescending(x => x.UnitsInStock).Select(p => new
+            //{
+            //    p.ProductName,
+            //    p.UnitsInStock,
+            //});
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region question - 10
+            var result =
+                from c in Source.CustomerList
+                from o in c.Orders
+                where o.OrderDate.Year >= 1997
+                select new
+                {
+                    c.CustomerID,
+                    o.OrderDate
+                };
+
             foreach (var item in result)
             {
                 Console.WriteLine(item);
