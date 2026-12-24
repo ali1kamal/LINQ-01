@@ -117,15 +117,24 @@ namespace linq01
             #endregion
 
             #region question - 11
-            var result = Source.ProductList.Select((p, index) => new
-            {
-                Position = index + 1,
-                p.ProductName,
-            });
+            //var result = Source.ProductList.Select((p, index) => new
+            //{
+            //    Position = index + 1,
+            //    p.ProductName,
+            //});
 
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine($"{item.Position} - {item.ProductName}");
+            //}
+            #endregion
+
+            #region question - 12
+            string[] word = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
+            var result = word.OrderBy(w => w.Length).ThenBy(w => w, StringComparer.OrdinalIgnoreCase);
             foreach (var item in result)
             {
-                Console.WriteLine($"{item.Position} - {item.ProductName}");
+                Console.WriteLine(item);
             }
             #endregion
         }
