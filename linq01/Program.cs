@@ -26,13 +26,21 @@ namespace linq01
             #endregion
 
             #region question = 3
-            var result = Source.ProductList.OrderBy(x => x.UnitPrice).Select(p => new
-            {
-                p.ProductName,
-                p.UnitPrice,
-            });
+            //var result = Source.ProductList.OrderBy(x => x.UnitPrice).Select(p => new
+            //{
+            //    p.ProductName,
+            //    p.UnitPrice,
+            //});
+            //foreach (var item in result)
+            //    Console.WriteLine(item);
+            #endregion
+
+            #region question - 4
+            var result = Source.ProductList.Where(x => x.UnitPrice > 10 && x.UnitPrice < 30);
             foreach (var item in result)
+            {
                 Console.WriteLine(item);
+            }
             #endregion
         }
     }
