@@ -130,12 +130,16 @@ namespace linq01
             #endregion
 
             #region question - 12
-            string[] word = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
-            var result = word.OrderBy(w => w.Length).ThenBy(w => w, StringComparer.OrdinalIgnoreCase);
-            foreach (var item in result)
-            {
-                Console.WriteLine(item);
-            }
+            string[] word = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry"};
+            //var result = word.OrderBy(w => w.Length).ThenBy(w => w, StringComparer.OrdinalIgnoreCase);
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region question - 13
+            var result = word.Where(w => w.Length > 1 && w[1] == 'i').Reverse().ToList();
             #endregion
         }
     }
