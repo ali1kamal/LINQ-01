@@ -36,7 +36,15 @@ namespace linq01
             #endregion
 
             #region question - 4
-            var result = Source.ProductList.Where(x => x.UnitPrice > 10 && x.UnitPrice < 30);
+            //var result = Source.ProductList.Where(x => x.UnitPrice > 10 && x.UnitPrice < 30);
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region question - 5
+            var result = Source.ProductList.Where(x => x.UnitsInStock > 0 && x.Category.Contains("Condiments"));
             foreach (var item in result)
             {
                 Console.WriteLine(item);
